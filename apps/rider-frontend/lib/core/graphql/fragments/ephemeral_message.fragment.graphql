@@ -1,0 +1,9 @@
+fragment EphemeralMessage on EphemeralMessage {
+  type
+  driverFullName
+  driverProfileUrl
+  orderId
+  vehicleName
+  serviceName
+  serviceImageUrl
+}

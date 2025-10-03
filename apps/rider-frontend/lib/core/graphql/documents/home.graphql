@@ -1,0 +1,62 @@
+query CurrentOrder {
+  activeOrders {
+    ...ActiveOrder
+  }
+}
+query EphemeralMessages {
+  ephemeralMessages {
+    ...EphemeralMessage
+  }
+}
+
+query DriversAround($center: PointInput!) {
+  driversAround(center: $center) {
+    ...Coordinate
+  }
+}
+
+query DestinationSuggesions {
+  favoriteLocations {
+    ...FavoriteLocation
+  }
+  recentDestinations {
+    ...Place
+  }
+}
+
+mutation UpdateFcmToken($token: String!) {
+  updateFcmToken(fcmToken: $token)
+}
+
+mutation SendMessage($message: String!, $orderId: ID!) {
+  sendChatMessage(orderId: $orderId, message: $message) {
+    ...ChatMessage
+  }
+}
+
+mutation SendSOS($orderId: ID!) {
+  sosSignal(orderId: $orderId) {
+    id
+  }
+}
+
+subscription OrderUpdateSubsctipion {
+  activeOrderUpdated {
+    type
+    orderId
+    message {
+      ...ChatMessage
+    }
+    status
+    unreadMessagesCount
+    driverLocation {
+      ...Coordinate
+    }
+    driver {
+      ...ActiveOrderDriver
+    }
+    driverLocation {
+      ...Coordinate
+    }
+  }
+}
